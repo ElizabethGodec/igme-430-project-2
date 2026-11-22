@@ -42,6 +42,7 @@ redisClient.connect().then(() => {
         key: 'sessionid',
         store: new RedisStore({
             client: redisClient,
+            prefix: 'title-to-rate:sess:',
         }),
         secret: 'Domo Arigato',
         resave: false,
