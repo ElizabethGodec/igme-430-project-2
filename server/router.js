@@ -17,6 +17,8 @@ const router = (app) => {
     app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
 
     app.post('/deleteBook', mid.requiresLogin, controllers.Book.deleteBook);
+    
+    app.post('/updateBook', mid.requiresLogin, controllers.Book.updateBook);
 };
 
 module.exports = router;

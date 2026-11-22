@@ -1,110 +1,117 @@
 html,
 body {
-    height: 100%;
+    min-height: 100%;
     width: 100%;
     margin: 0;
     padding: 0;
     overflow-x: hidden;
+
+    background-color: #FAF6EF;
+    color: #4B5854;
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
 
-#logo {
-    height: 40px;
-    width: 40;
-    padding-top: 5px;
-    float: left;
-    border-radius: 8px;
-}
-
+/* navigation */
 nav {
-    width: 100%;
-    height: 50px;
-    background-color: #55acee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background-color: #C9DFED;
+    box-shadow: 0 2px 8px rgba(75, 88, 84, 0.08);
 }
 
-nav:nth-child(1) {
-    padding-left: 25px;
-}
-
-.navlink {
-    padding: 5px;
-    padding-top: 12px;
-    padding-left: 20px;
-    color: white;
-    font-size: 1.3em;
-    float: left;
-}
-
-.navlink a,
-.navlink a:link,
-.navlink a:visited,
-.navlink a:hover,
-.navlink a:active {
-    color: white;
+/* website logo */
+#logo {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #4B5854;
     text-decoration: none;
-    padding: 5px;
-    border-radius: 4px;
-    background-color: #55acee;
-    transition: background-color 0.4s ease;
+}
+
+/* nav links */
+.navlink a {
+    color: #4B5854;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
 }
 
 .navlink a:hover {
-    transition: background-color 0.8s ease;
-    background-color: #66bdff;
+    background-color: #E8F1F7;
 }
 
-.domoForm {
-    border: 2px solid #338acc;
-    width: fit-content;
-    min-height: 35px;
-    padding: 10px;
-    margin-top: 0;
-    background-color: #55acee;
-    border-radius: 4px;
+/* add book form */
+#addBook {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
 
+.bookForm {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 12px;
+    padding: 30px;
+    background-color: #FFFDF9;
+    border: 2px solid #C8DCCB;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(75, 88, 84, 0.08);
 }
 
-.domoForm label {
-    font-size: 1.2em;
-    color: white;
+.bookForm label {
+    font-weight: 600;
+    color: #4B5854;
 }
 
-.domoForm input[type=text],
-.domoForm input[type=number] {
-    width: 140px;
+.bookForm input[type="text"],
+.bookForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #C8DCCB;
+    border-radius: 8px;
+    background-color: #FAF6EF;
+    color: #4B5854;
+    font-size: 1rem;
+    box-sizing: border-box;
 }
 
-.makeDomoSubmit {
-    transition: background-color 0.4s ease;
-    display: inline;
-    width: 90px;
-    background-color: #55acee;
-    border-radius: 2px;
-    color: white;
-    text-decoration: none;
+.bookForm input:focus,
+.bookForm select:focus {
+    outline: 2px solid #C9DFED;
+    border-color: #C9DFED;
 }
 
-.makeDomoSubmit:link,
-.makeDomoSubmit:visited,
-.makeDomoSubmit:hover,
-.makeDomoSubmit:active {
-    color: white;
+.addBookSubmit {
+    margin-top: 12px;
+    padding: 12px 20px;
+    background-color: #C8DCCB;
+    color: #4B5854;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
-.makeDomoSubmit:hover {
-    transition: background-color 0.4s ease;
-    background-color: #338acc;
+.addBookSubmit:hover {
+    background-color: #A9C9AE;
 }
 
+/* login and signup forms */
 .mainForm {
-    height: 300px;
-    width: 350px;
-    margin: 0 auto;
-    padding-top: 350px;
-    font-size: 1.2em;
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 35px;
+    background-color: #FFFDF9;
+    border: 2px solid #DDD3EB;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(75, 88, 84, 0.08);
+    box-sizing: border-box;
 }
 
 .mainForm h3 {
@@ -112,39 +119,46 @@ nav:nth-child(1) {
 }
 
 .mainForm label {
-    display: inline-block;
-    width: 100px;
-    margin-right: 10px;
-    text-align: right;
-    font-size: 1.2em;
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #4B5854;
+}
+
+.mainForm input[type="text"],
+.mainForm input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #C8DCCB;
+    border-radius: 8px;
+    background-color: #FAF6EF;
+    color: #4B5854;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.mainForm input:focus {
+    outline: 2px solid #C9DFED;
+    border-color: #C9DFED;
 }
 
 .formSubmit {
-    transition: background-color 0.4s ease;
-    display: block;
-    text-align: center;
-    margin: 0 auto;
-    margin-top: 14px;
-    font-size: 1.2em;
-    width: 100px;
-    background-color: #55acee;
-    border-radius: 2px;
-    border-color: #66acee;
-    padding: 3px 0px;
-    color: white;
-    text-decoration: none;
-}
-
-.formSubmit:link,
-.formSubmit:visited,
-.formSubmit:hover,
-.formSubmit:active {
-    color: white;
+    width: 100%;
+    padding: 12px 20px;
+    margin-top: 10px;
+    background-color: #C8DCCB;
+    color: #4B5854;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
 .formSubmit:hover {
-    transition: background-color 0.4s ease;
-    background-color: #338acc;
+    background-color: #A9C9AE;
 }
 
 #user,
@@ -167,115 +181,185 @@ nav:nth-child(1) {
     display: none;
 }
 
+/* error messages */
 #bookMessage {
-    top: 250px;
-    width: 250px;
-    height: 650px;
-    position: absolute;
-    z-index: 200;
-    right: 0px;
-    overflow: hidden;
-}
-
-#bookMessage h3 {
-    width: 200px;
-    position: absolute;
-    top: 0px;
-    left: 20px;
-}
-
-#speech {
-    height: 120px;
-    width: 250px;
-    z-index: 300;
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: 90%;
+    max-width: 400px;
+    padding: 15px 20px;
+    background-color: #F3D8C7;
+    border: 2px solid #EABFA9;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(75, 88, 84, 0.15);
+    box-sizing: border-box;
 }
 
 #errorMessage {
-    font-size: 1.2em;
-    font-weight: bold;
-    color: red;
-    font-style: italic;
-}
-
-#domo {
-    z-index: 225;
-    margin-top: -20px;
-    margin-left: 135px;
-    height: 450px;
-    width: 300px;
-    -ms-transform: rotate(330deg);
-    -webkit-transform: rotate(330deg);
-    transform: rotate(330deg);
-}
-
-#domos {
-    width: 40%;
-    min-width: 400px;
-    border: 2px solid #55acee;
-    border-radius: 4px;
-    margin: 0 auto;
-    margin-top: 100px;
-}
-
-.domo {
-    width: 95%;
-    margin: 0 auto;
-    margin-top: 2px;
-    margin-bottom: 2px;
-    border: 2px solid #55acee;
-    border-radius: 4px;
-    background-color: #55acee;
-    padding: 10px;
-    min-height: 60px;
-    overflow: hidden;
-}
-
-.domo:hover {
-    transition: border-color 0.2s ease-out;
-    border-color: rgba(255, 255, 255, 0.8);
-    transition: background-color 2.6s ease-out;
-    background-color: #66bfff;
-}
-
-img.domoFace {
-    margin-left: 25px;
-    margin-right: 10px;
-    height: 50px;
-    width: 50px;
-    border-radius: 4px;
-    margin-top: 10px;
-    float: left;
-}
-
-h3.emptyDomo {
-    width: 400px;
-    font-size: 1.5em;
-    margin: 0 auto;
+    margin: 0;
+    color: #4B5854;
+    font-size: 0.95rem;
+    font-weight: 600;
     text-align: center;
+}
+
+/* book library */
+#books {
+    max-width: 890px;
+    margin: 40px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.bookList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 20px;
+}
+
+/* individual book cards */
+.book {
+    padding: 24px;
+    background-color: #E8F1F7;
+    border: 1px solid #C9DFED;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(75, 88, 84, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(75, 88, 84, 0.12);
+}
+
+/* book info */
+.bookTitle {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.4rem;
+    color: #4B5854;
+    margin: 0 0 10px;
+}
+
+.bookAuthor {
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.bookGenre,
+.bookStatus,
+.bookRating {
+    font-size: 0.95rem;
+    margin: 8px 0;
+}
+
+/* delete button */
+.deleteBook {
     margin-top: 18px;
+    padding: 10px 16px;
+    background-color: #F3D8C7;
+    color: #4B5854;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
-h3.domoName {
-    float: left;
-    width: 200px;
-    font-weight: bold;
-    padding-left: 65px;
-    font-size: 1.5em;
+.deleteBook:hover {
+    background-color: #EABFA9;
 }
 
-h3.domoAge {
-    float: right;
-    text-align: left;
-    width: 100px;
-    font-weight: bold;
-    padding-right: 40px;
-    font-size: 1.5em;
+/* emptyu library message */
+.emptyBook {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.5rem;
+    color: #4B5854;
+    padding: 30px;
+    background-color: #DDD3EB;
+    border-radius: 16px;
 }
 
-.domo:first-child {
-    margin-top: 10px;
+/* library page header */
+.libraryHeader {
+    text-align: center;
+    margin: 45px auto 20px;
+    padding: 0 20px;
 }
 
-.domo:last-child {
+.libraryHeader h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 2.5rem;
+    color: #4B5854;
     margin-bottom: 10px;
+}
+
+.libraryHeader p {
+    font-size: 1.1rem;
+    color: #6F7D77;
+    margin: 0;
+}
+
+/* section headings */
+.sectionHeading {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.8rem;
+    color: #4B5854;
+    margin-bottom: 20px;
+}
+
+/* edit book button */
+.editBook {
+    margin-top: 18px;
+    margin-right: 10px;
+    padding: 10px 16px;
+    background-color: #DDD3EB;
+    color: #4B5854;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.editBook:hover {
+    background-color: #C8B9DF;
+}
+
+/* edit mode buttons */
+.editActions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.saveBook,
+.cancelEdit {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.saveBook {
+    background-color: #C8DCCB;
+    color: #4B5854;
+}
+
+.saveBook:hover {
+    background-color: #A9C9AE;
+}
+
+.cancelEdit {
+    background-color: #F3D8C7;
+    color: #4B5854;
+}
+
+.cancelEdit:hover {
+    background-color: #EABFA9;
 }

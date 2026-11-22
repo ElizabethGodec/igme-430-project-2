@@ -73,10 +73,46 @@ const deleteBook = async (req, res) => {
     }
 };
 
+const updateBook = async (req, res) => {
+    try {
+        const { id, status, rating } = req.body;
+
+        if (!id || !status) {
+            return res.status(400).json({
+                error: 'Book ID and reading status are required.',
+            });
+        }
+
+        const updatedBook = await models.Book.findOneAndUpdate(
+            { _id: id, owner: req.session.account._id },
+            {
+                status,
+                rating: rating === '' || rating == null ? null : Number(rating),
+            },
+            { new: true, runValidators: true },
+        );
+
+        if (!updatedBook) {
+            return res.status(404).json({
+                error: 'Book not found.',
+            });
+        }
+
+        return res.status(200).json({
+            message: 'Book updated successfully!',
+        });
+    } catch (err) {
+        return res.status(400).json({
+            error: 'Unable to update book.',
+        });
+    }
+};
+
 
 module.exports = {
     libraryPage,
     addBook,
     getBooks,
     deleteBook,
+    updateBook,
 };

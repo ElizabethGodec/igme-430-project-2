@@ -48,6 +48,31 @@ const handleDeleteBook = async (id, onBookDeleted) => {
     }
 };
 
+const handleUpdateBook = async (id, status, rating, triggerReload) => {
+    try {
+        const response = await fetch('/updateBook', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ id, status, rating }),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            helper.handleError(result.error || 'Unable to update book.');
+            return false;
+        }
+
+        triggerReload();
+        return true;
+    } catch (err) {
+        helper.handleError('Unable to connect to the server.');
+        return false;
+    }
+};
+
 const BookForm = (props) => {
     return (
         <form id="bookForm"
@@ -90,6 +115,7 @@ const BookForm = (props) => {
 
 const BookList = (props) => {
     const [books, setBooks] = useState(props.books);
+    const [editingBookId, setEditingBookId] = useState(null);
 
     useEffect(() => {
         const loadBooksFromServer = async () => {
@@ -114,10 +140,83 @@ const BookList = (props) => {
             <h3 className="bookTitle">{book.title}</h3>
             <p className="bookAuthor">By {book.author}</p>
             <p className="bookGenre">Genre: {book.genre || 'Not specified'}</p>
-            <p className="bookStatus">Status: {book.status}</p>
-            <p className="bookRating">
-                Rating: {book.rating == null ? 'Not Rated' : `${book.rating}/5`}
-            </p>
+            {editingBookId === book._id ? (
+                <>
+                    <label htmlFor={`status-${book._id}`}>Reading Status:</label>
+                    <select
+                        id={`status-${book._id}`}
+                        className="bookStatus"
+                        defaultValue={book.status}
+                    >
+                        <option value="Want to Read">Want to Read</option>
+                        <option value="Currently Reading">Currently Reading</option>
+                        <option value="Finished">Finished</option>
+                        <option value="DNF">DNF</option>
+                    </select>
+
+                    <label htmlFor={`rating-${book._id}`}>Overall Rating:</label>
+                    <select
+                        id={`rating-${book._id}`}
+                        className="bookRating"
+                        defaultValue={book.rating ?? ''}
+                    >
+                        <option value="">Not Rated</option>
+                        <option value="1">1/5</option>
+                        <option value="2">2/5</option>
+                        <option value="3">3/5</option>
+                        <option value="4">4/5</option>
+                        <option value="5">5/5</option>
+                    </select>
+                    <div className="editActions">
+                        <button
+                            type="button"
+                            className="saveBook"
+                            onClick={async () => {
+                                const status = document.getElementById(`status-${book._id}`).value;
+                                const rating = document.getElementById(`rating-${book._id}`).value;
+
+                                const success = await handleUpdateBook(
+                                    book._id,
+                                    status,
+                                    rating,
+                                    props.triggerReload
+                                );
+
+                                if (success) {
+                                    setEditingBookId(null);
+                                }
+                            }}
+                        >
+                            Save Changes
+                        </button>
+
+                        <button
+                            type="button"
+                            className="cancelEdit"
+                            onClick={() => setEditingBookId(null)}
+                        >
+                            Cancel
+                        </button>
+                    </div>
+                </>
+            ) : (
+                <>
+                    <p className="bookStatus">Status: {book.status}</p>
+                    <p className="bookRating">
+                        Rating: {book.rating ? `${book.rating}/5` : 'Not Rated'}
+                    </p>
+                </>
+            )}
+
+            {editingBookId !== book._id && (
+                <button
+                    className="editBook"
+                    type="button"
+                    onClick={() => setEditingBookId(book._id)}
+                >
+                    Edit
+                </button>
+            )}
 
             <button
                 type="button"
@@ -141,6 +240,10 @@ const App = () => {
 
     return (
         <div>
+            <header className="libraryHeader">
+                <h1>My Book Nook</h1>
+                <p>Your cozy corner for tracking every reading adventure.</p>
+            </header>
             <div id="addBook">
                 <BookForm
                     triggerReload={() => setReloadBooks(prev => !prev)}
@@ -148,6 +251,7 @@ const App = () => {
             </div>
 
             <div id="books">
+                <h2 className="sectionHeading">My Books</h2>
                 <BookList
                     books={[]}
                     reloadBooks={reloadBooks}
