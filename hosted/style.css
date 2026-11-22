@@ -167,7 +167,7 @@ nav:nth-child(1) {
     display: none;
 }
 
-#domoMessage {
+#bookMessage {
     top: 250px;
     width: 250px;
     height: 650px;
@@ -177,7 +177,7 @@ nav:nth-child(1) {
     overflow: hidden;
 }
 
-#domoMessage h3 {
+#bookMessage h3 {
     width: 200px;
     position: absolute;
     top: 0px;
