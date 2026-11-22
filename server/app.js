@@ -17,17 +17,16 @@ const port = process.env.PORT || process.env.NODE_PORT || 3000;
 
 const dbURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1/TitleToRate';
 mongoose.connect(dbURI).catch((err) => {
-    if (err) {
-        console.log('Could not connect to database');
-        throw err;
-    }
+    throw err;
 });
 
 const redisClient = redis.createClient({
     url: process.env.REDISCLOUD_URL,
 });
 
-redisClient.on('error', err => console.log('Redis Client Error', err));
+redisClient.on('error', (err) => {
+    throw err;
+});
 
 redisClient.connect().then(() => {
     const app = express();
@@ -55,10 +54,8 @@ redisClient.connect().then(() => {
 
     router(app);
 
-    app.listen(port, (err) => {
-        if (err) { throw err; }
+    app.listen(port, () => {
+        // eslint-disable-next-line no-console
         console.log(`Listening on port ${port}`);
     });
 })
-
-

@@ -30,7 +30,6 @@ const addBook = async (req, res) => {
             rating: newBook.rating,
         });
     } catch (err) {
-        console.log(err);
         if (err.code === 11000) {
             return res.status(400).json({ error: 'Book already exists!' });
         }
@@ -43,8 +42,7 @@ const getBooks = async (req, res) => {
         const query = { owner: req.session.account._id };
         const docs = await Book.find(query).select('title author genre status rating').lean().exec();
         return res.json({ books: docs });
-    } catch (err) {
-        console.log(err);
+    } catch {
         return res.status(500).json({ error: 'Error retrieving books!' });
     }
 };
@@ -67,8 +65,7 @@ const deleteBook = async (req, res) => {
         }
 
         return res.status(200).json({ message: 'Book deleted successfully!' });
-    } catch (err) {
-        console.log(err);
+    } catch {
         return res.status(500).json({ error: 'Error deleting book!' });
     }
 };
@@ -101,7 +98,7 @@ const updateBook = async (req, res) => {
         return res.status(200).json({
             message: 'Book updated successfully!',
         });
-    } catch (err) {
+    } catch {
         return res.status(400).json({
             error: 'Unable to update book.',
         });
