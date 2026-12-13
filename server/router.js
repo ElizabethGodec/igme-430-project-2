@@ -1,6 +1,7 @@
 const controllers = require('./controllers');
 const mid = require('./middleware');
 
+//defines app endpoints and their required middleware
 const router = (app) => {
     app.get('/getBooks', mid.requiresLogin, controllers.Book.getBooks);
 
@@ -27,6 +28,12 @@ const router = (app) => {
     app.post('/updateMembership', mid.requiresSecure, mid.requiresLogin, controllers.Account.updateMembership);
 
     app.get('/getReadingStats', mid.requiresLogin, controllers.Book.getReadingStats);
+
+    app.get('/getRatingCategories', mid.requiresLogin, controllers.Account.getRatingCategories);
+
+    app.post('/addRatingCategory', mid.requiresSecure, mid.requiresLogin, controllers.Account.addRatingCategory);
+
+    app.post('/deleteRatingCategory', mid.requiresSecure, mid.requiresLogin, controllers.Account.deleteRatingCategory);
 
     app.use((req, res) => {
         return res.status(404).render('404');

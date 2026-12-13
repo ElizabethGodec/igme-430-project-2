@@ -17,6 +17,10 @@ const BookSchema = new mongoose.Schema({
         trim: true,
         default: '',
     },
+    tags: {
+        type: [String],
+        default: [],
+    },
     status: {
         type: String,
         required: true,
@@ -29,6 +33,19 @@ const BookSchema = new mongoose.Schema({
         max: 5,
         default: null,
     },
+    customRatings: [{
+        _id: false,
+        categoryId: {
+            type: mongoose.Schema.Types.ObjectId,
+            required: true,
+        },
+        rating: {
+            type: Number,
+            required: true,
+            min: 1,
+            max: 5,
+        },
+    }],
     owner: {
         type: mongoose.Schema.ObjectId,
         required: true,
@@ -40,6 +57,7 @@ const BookSchema = new mongoose.Schema({
     },
 });
 
+//conversts a book doc into a simplified APi object
 BookSchema.statics.toAPI = (doc) => ({
     title: doc.title,
     author: doc.author,

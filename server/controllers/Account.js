@@ -1,20 +1,23 @@
 const models = require('../models');
 const Account = models.Account;
 
+//renders the login page
 const loginPage = (req, res) => {
     return res.render('login');
 };
 
+//ends the users session and redirects to the login page
 const logout = (req, res) => {
     req.session.destroy();
     res.redirect('/');
 };
 
+//authenticates the user and creates an account session
 const login = (req, res) => {
-    const username = `${req.body.username}`;
-    const pass = `${req.body.pass}`;
+    const { username, pass } = req.body;
 
-    if (!username || !pass) {
+    if (typeof username !== 'string' || !username.trim()
+        || typeof pass !== 'string' || !pass) {
         return res.status(400).json({ error: 'All fields are required!' });
     }
 
@@ -29,12 +32,13 @@ const login = (req, res) => {
     });
 };
 
+//creates a bew account with a hashed password
 const signup = async (req, res) => {
-    const username = `${req.body.username}`;
-    const pass = `${req.body.pass}`;
-    const pass2 = `${req.body.pass2}`;
+    const { username, pass, pass2 } = req.body;
 
-    if (!username || !pass || !pass2) {
+    if (typeof username !== 'string' || !username.trim()
+        || typeof pass !== 'string' || !pass
+        || typeof pass2 !== 'string' || !pass2) {
         return res.status(400).json({ error: 'All fields are required!' });
     }
 
@@ -56,10 +60,13 @@ const signup = async (req, res) => {
     }
 };
 
+//verifies the current passwrod before saving a new hashed password
 const changePassword = (req, res) => {
     const { currentPass, newPass, newPass2 } = req.body;
 
-    if (!currentPass || !newPass || !newPass2) {
+    if (typeof currentPass !== 'string' || !currentPass
+        || typeof newPass !== 'string' || !newPass
+        || typeof newPass2 !== 'string' || !newPass2) {
         return res.status(400).json({
             error: 'All fields are required!',
         });
@@ -103,7 +110,7 @@ const changePassword = (req, res) => {
     );
 };
 
-// Retrieves the current user's membership status.
+// Retrieves the current user's membership status
 const getMembership = async (req, res) => {
     try {
         const account = await Account.findById(req.session.account._id);
@@ -124,7 +131,7 @@ const getMembership = async (req, res) => {
     }
 };
 
-// Updates the user's simulated premium membership.
+// Updates the user's simulated premium membership
 const updateMembership = async (req, res) => {
     const { premium } = req.body;
 
@@ -160,6 +167,132 @@ const updateMembership = async (req, res) => {
     }
 };
 
+// reusable custom rating categories
+const getRatingCategories = async (req, res) => {
+    try {
+        const account = await Account.findById(
+            req.session.account._id,
+        );
+
+        if (!account) {
+            return res.status(404).json({
+                error: 'Account not found!',
+            });
+        }
+
+        return res.status(200).json({
+            categories: account.ratingCategories || [],
+        });
+    } catch {
+        return res.status(500).json({
+            error: 'Unable to retrieve rating categories!',
+        });
+    }
+};
+
+// Creates a reusable rating category
+const addRatingCategory = async (req, res) => {
+    const { name } = req.body;
+
+    if (typeof name !== 'string'
+        || !name.trim()
+        || name.trim().length > 50) {
+        return res.status(400).json({
+            error: 'Enter a category name between 1 and 50 characters!',
+        });
+    }
+
+    try {
+        const account = await Account.findById(
+            req.session.account._id,
+        );
+
+        if (!account) {
+            return res.status(404).json({
+                error: 'Account not found!',
+            });
+        }
+
+        const duplicate = account.ratingCategories.some(
+            (category) => category.name.toLowerCase()
+                === name.trim().toLowerCase(),
+        );
+
+        if (duplicate) {
+            return res.status(400).json({
+                error: 'This rating category already exists!',
+            });
+        }
+
+        account.ratingCategories.push({
+            name: name.trim(),
+        });
+
+        await account.save();
+
+        return res.status(201).json({
+            categories: account.ratingCategories,
+            message: 'Rating category added!',
+        });
+    } catch {
+        return res.status(500).json({
+            error: 'Unable to add rating category!',
+        });
+    }
+};
+
+// deletes a category and its ratings
+const deleteRatingCategory = async (req, res) => {
+    const { id } = req.body;
+
+    if (typeof id !== 'string' || !/^[a-fA-F0-9]{24}$/.test(id)) {
+        return res.status(400).json({
+            error: 'Valid category ID is required!',
+        });
+    }
+
+    try {
+        const account = await Account.findById(
+            req.session.account._id,
+        );
+
+        if (!account) {
+            return res.status(404).json({
+                error: 'Account not found!',
+            });
+        }
+
+        const category = account.ratingCategories.id(id);
+
+        if (!category) {
+            return res.status(404).json({
+                error: 'Rating category not found!',
+            });
+        }
+
+        account.ratingCategories.pull(id);
+        await account.save();
+
+        await models.Book.updateMany(
+            { owner: req.session.account._id },
+            {
+                $pull: {
+                    customRatings: { categoryId: id },
+                },
+            },
+        );
+
+        return res.status(200).json({
+            categories: account.ratingCategories,
+            message: 'Rating category deleted!',
+        });
+    } catch {
+        return res.status(500).json({
+            error: 'Unable to delete rating category!',
+        });
+    }
+};
+
 module.exports = {
     loginPage,
     login,
@@ -168,4 +301,7 @@ module.exports = {
     changePassword,
     getMembership,
     updateMembership,
+    getRatingCategories,
+    addRatingCategory,
+    deleteRatingCategory,
 };

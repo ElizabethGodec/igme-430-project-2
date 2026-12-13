@@ -35,6 +35,7 @@ const sendPost = async (url, data, handler) => {
   }
 };
 
+//hides the currently displayed error message
 const hideError = () => {
     document.getElementById('bookMessage').classList.add('hidden');
 };

@@ -1,7 +1,7 @@
 {
   "name": "title-to-rate",
   "version": "1.0.0",
-  "description": "A Simple Login Example using Node.js, Mongo and Redis",
+  "description": "A personalized book tracking application with customizable ratings, reading lists, and premium reading statistics.",
   "main": "./server/app.js",
   "scripts": {
     "webpack": "webpack",
@@ -13,12 +13,18 @@
     "heroku-postbuild": "webpack"
   },
   "keywords": [
+    "React",
     "Node",
-    "MVC",
+    "Express",
+    "MongoDB",
     "Redis",
-    "Login"
+    "Book Tracker"
   ],
-  "author": "Cody Van De Mark / Austin Willoughby",
+  "author": "Elizabeth Godec",
+  "contributors": [
+    "Cody Van De Mark (starter code)",
+    "Austin Willoughby (starter code)"
+  ],
   "license": "Apache 2.0",
   "dependencies": {
     "bcrypt": "^6.0.0",

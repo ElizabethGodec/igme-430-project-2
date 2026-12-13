@@ -2,6 +2,7 @@ const helper = require('./helper.js');
 const React = require('react');
 const { createRoot } = require('react-dom/client');
 
+//validates and submits the user's login info
 const handleLogin = (e) => {
     e.preventDefault();
     helper.hideError();
@@ -18,6 +19,7 @@ const handleLogin = (e) => {
     return false;
 };
 
+//new account info
 const handleSignup = (e) => {
     e.preventDefault();
     helper.hideError();
@@ -41,7 +43,7 @@ const handleSignup = (e) => {
     return false;
 };
 
-
+//renders the login form
 const LoginWindow = (props) => {
     return (
         <form id="loginForm"
@@ -60,7 +62,7 @@ const LoginWindow = (props) => {
     );
 };
 
-
+//renders the3 account registration form
 const SignupWindow = (props) => {
     return (
         <form id="signupForm"
@@ -81,7 +83,7 @@ const SignupWindow = (props) => {
     );
 };
 
-
+//initializes th authentication inteerface and navigation events
 const init = () => {
   const loginButton = document.getElementById('loginButton');
   const signupButton = document.getElementById('signupButton');

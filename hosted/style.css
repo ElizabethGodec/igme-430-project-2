@@ -364,30 +364,6 @@ nav {
     background-color: #EABFA9;
 }
 
-/* reading status filter */
-.bookFilter {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin: 20px auto;
-    color: #4B5854;
-}
-
-.bookFilter label {
-    font-weight: 600;
-}
-
-.bookFilter select {
-    padding: 10px 15px;
-    background-color: #FAF6EF;
-    color: #4B5854;
-    border: 1px solid #C8DCCB;
-    border-radius: 8px;
-    font: inherit;
-    cursor: pointer;
-}
 
 /* premium membership and reading statistics */
 .membership,
@@ -557,4 +533,261 @@ nav {
 
 .accountSettings input[type="password"]:focus {
     outline: 2px solid #C9DFED;
+}
+
+/* editable book information */
+.editBookInput {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 12px;
+    border: 1px solid #C8DCCB;
+    border-radius: 8px;
+    background-color: #FAF6EF;
+    color: #4B5854;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.editBookInput:focus {
+    outline: 2px solid #C8DCCB;
+}
+
+.bookFilter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.filterGroup {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+    min-width: 180px;
+}
+
+.filterGroup label {
+    font-weight: bold;
+    color: #4B5854;
+}
+
+.filterGroup select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #C8DCCB;
+    border-radius: 8px;
+    background-color: #FAF6EF;
+    color: #4B5854;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.filterGroup select:focus {
+    outline: 2px solid #C9DFED;
+}
+
+@media (max-width: 600px) {
+    .bookFilter {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filterGroup {
+        width: 100%;
+    }
+}
+
+/* custom book tags */
+.bookTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0;
+}
+
+.bookTag {
+    display: inline-block;
+    padding: 5px 12px;
+    background-color: #DDD3EB;
+    color: #4B5854;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.tagHint {
+    display: block;
+    color: #4B5854;
+    font-size: 0.8rem;
+    font-style: italic;
+    margin-bottom: 12px;
+}
+
+/* Custom rating category management */
+.ratingCategories {
+    max-width: 810px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #FFFDF9;
+    border: 2px solid #DDD3EB;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(75, 88, 84, 0.08);
+    box-sizing: border-box;
+}
+
+.ratingCategories .sectionHeading {
+    margin-top: 0;
+}
+
+.categoryForm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.categoryForm input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    background-color: #FAF6EF;
+    border: 1px solid #C8DCCB;
+    border-radius: 8px;
+    color: #4B5854;
+    font: inherit;
+}
+
+.addCategory,
+.deleteCategory {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    color: #4B5854;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.addCategory {
+    background-color: #C8DCCB;
+}
+
+.addCategory:hover {
+    background-color: #A9C9AE;
+}
+
+.deleteCategory {
+    background-color: #F3D8C7;
+}
+
+.deleteCategory:hover {
+    background-color: #EABFA9;
+}
+
+.categoryList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.categoryItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 15px;
+    background-color: #F0EAF6;
+    border-radius: 8px;
+}
+
+.categoryItem span {
+    overflow-wrap: anywhere;
+}
+
+/* Custom rating dropdowns */
+.customRatingInputs {
+    background-color: #F0EAF6;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 12px;
+}
+
+.customRatingInputs h4 {
+    margin: 0 0 15px;
+}
+
+.customRatingField {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.customRatingField:last-child {
+    margin-bottom: 0;
+}
+
+.customRatingSelect {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #C8DCCB;
+    border-radius: 8px;
+    background-color: #FAF6EF;
+    color: #4B5854;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+/* Custom ratings displayed on book cards */
+.bookCustomRatings {
+    border-top: 1px solid #C9DFED;
+    margin-top: 15px;
+    padding-top: 12px;
+}
+
+.bookCustomRatings h4 {
+    margin: 0 0 10px;
+}
+
+.customRatingRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    font-size: 0.9rem;
+}
+
+.customRatingRow span:first-child {
+    overflow-wrap: anywhere;
+}
+
+.customRatingValue {
+    background-color: #DDD3EB;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (max-width: 850px) {
+    .ratingCategories {
+        margin: 30px 20px;
+    }
+}
+
+@media (max-width: 500px) {
+    .categoryForm {
+        flex-direction: column;
+    }
 }

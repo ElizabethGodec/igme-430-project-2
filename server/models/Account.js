@@ -37,6 +37,14 @@ const AccountSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
   },
+  ratingCategories: [{
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+      maxlength: 50,
+    },
+  }],
   createdDate: {
     type: Date,
     default: Date.now,
