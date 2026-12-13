@@ -1,14 +1,11 @@
 const mongoose = require('mongoose');
-const _ = require('underscore');
 
-const setTitle = (title) => _.escape(title).trim();
 
 const BookSchema = new mongoose.Schema({
     title: {
         type: String,
         required: true,
         trim: true,
-        set: setTitle,
     },
     author: {
         type: String,

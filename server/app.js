@@ -44,7 +44,7 @@ redisClient.connect().then(() => {
             client: redisClient,
             prefix: 'title-to-rate:sess:',
         }),
-        secret: 'Domo Arigato',
+        secret: process.env.SESSION_SECRET,
         resave: false,
         saveUninitialized: false,
     }));

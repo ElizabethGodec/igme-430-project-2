@@ -363,3 +363,198 @@ nav {
 .cancelEdit:hover {
     background-color: #EABFA9;
 }
+
+/* reading status filter */
+.bookFilter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px auto;
+    color: #4B5854;
+}
+
+.bookFilter label {
+    font-weight: 600;
+}
+
+.bookFilter select {
+    padding: 10px 15px;
+    background-color: #FAF6EF;
+    color: #4B5854;
+    border: 1px solid #C8DCCB;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* premium membership and reading statistics */
+.membership,
+.readingStats,
+.lockedStats {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 15px;
+    color: #4B5854;
+    text-align: center;
+}
+
+.membership {
+    background-color: #C8DCCB;
+}
+
+.readingStats,
+.lockedStats {
+    background-color: #DDD3EB;
+}
+
+.membershipStatus {
+    font-weight: bold;
+}
+
+.membershipButton {
+    background-color: #FAF6EF;
+    color: #4B5854;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.membershipButton:hover {
+    background-color: #C9DFED;
+}
+
+.membershipDisclaimer {
+    font-size: 0.85rem;
+    margin-top: 15px;
+}
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.statCard {
+    padding: 20px;
+    border-radius: 12px;
+    background-color: #FAF6EF;
+}
+
+.statCard:nth-child(1) {
+    background-color: #C9DFED;
+}
+
+.statCard:nth-child(2) {
+    background-color: #C8DCCB;
+}
+
+.statCard:nth-child(3) {
+    background-color: #F3D8C7;
+}
+
+.statCard h3 {
+    font-size: 1.8rem;
+    margin: 0 0 8px;
+}
+
+.statCard p {
+    margin: 0;
+}
+
+.statusBreakdown {
+    background-color: #FAF6EF;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+/* custom 404 page */
+.notFoundPage {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.notFoundCard {
+    max-width: 550px;
+    padding: 40px;
+    background-color: #DDD3EB;
+    border-radius: 20px;
+    text-align: center;
+    color: #4B5854;
+}
+
+.notFoundCard h1 {
+    font-size: 6rem;
+    margin: 0;
+}
+
+.notFoundCard h2 {
+    margin-top: 10px;
+}
+
+.notFoundCard p {
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.returnHome {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #C8DCCB;
+    color: #4B5854;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.returnHome:hover {
+    background-color: #C9DFED;
+}
+
+/* account settings */
+.accountSettings {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 20px 30px;
+    box-sizing: border-box;
+}
+
+.accountSettings .sectionHeading {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.accountSettings .bookForm {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.accountSettings h3 {
+    margin-top: 0;
+}
+
+.accountSettings input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #C8DCCB;
+    border-radius: 8px;
+    background-color: #FAF6EF;
+    color: #4B5854;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.accountSettings input[type="password"]:focus {
+    outline: 2px solid #C9DFED;
+}

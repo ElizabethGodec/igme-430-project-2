@@ -17,8 +17,21 @@ const router = (app) => {
     app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
 
     app.post('/deleteBook', mid.requiresLogin, controllers.Book.deleteBook);
-    
+
     app.post('/updateBook', mid.requiresLogin, controllers.Book.updateBook);
+
+    app.post('/changePassword', mid.requiresSecure, mid.requiresLogin, controllers.Account.changePassword);
+
+    app.get('/getMembership', mid.requiresLogin, controllers.Account.getMembership);
+
+    app.post('/updateMembership', mid.requiresSecure, mid.requiresLogin, controllers.Account.updateMembership);
+
+    app.get('/getReadingStats', mid.requiresLogin, controllers.Book.getReadingStats);
+
+    app.use((req, res) => {
+        return res.status(404).render('404');
+    });
+
 };
 
 module.exports = router;

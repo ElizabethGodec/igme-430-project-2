@@ -56,9 +56,116 @@ const signup = async (req, res) => {
     }
 };
 
+const changePassword = (req, res) => {
+    const { currentPass, newPass, newPass2 } = req.body;
+
+    if (!currentPass || !newPass || !newPass2) {
+        return res.status(400).json({
+            error: 'All fields are required!',
+        });
+    }
+
+    if (newPass !== newPass2) {
+        return res.status(400).json({
+            error: 'New passwords do not match!',
+        });
+    }
+
+    return Account.authenticate(
+        req.session.account.username,
+        currentPass,
+        async (err, account) => {
+            if (err) {
+                return res.status(500).json({
+                    error: 'An error occurred!',
+                });
+            }
+
+            if (!account) {
+                return res.status(401).json({
+                    error: 'Current password is incorrect!',
+                });
+            }
+
+            try {
+                account.password = await Account.generateHash(newPass);
+                await account.save();
+
+                return res.status(200).json({
+                    message: 'Password changed successfully!',
+                });
+            } catch {
+                return res.status(500).json({
+                    error: 'Unable to change password!',
+                });
+            }
+        },
+    );
+};
+
+// Retrieves the current user's membership status.
+const getMembership = async (req, res) => {
+    try {
+        const account = await Account.findById(req.session.account._id);
+
+        if (!account) {
+            return res.status(404).json({
+                error: 'Account not found!',
+            });
+        }
+
+        return res.status(200).json({
+            premium: account.premium === true,
+        });
+    } catch {
+        return res.status(500).json({
+            error: 'Unable to retrieve membership!',
+        });
+    }
+};
+
+// Updates the user's simulated premium membership.
+const updateMembership = async (req, res) => {
+    const { premium } = req.body;
+
+    if (typeof premium !== 'boolean') {
+        return res.status(400).json({
+            error: 'Invalid membership status!',
+        });
+    }
+
+    try {
+        const account = await Account.findByIdAndUpdate(
+            req.session.account._id,
+            { premium },
+            { new: true },
+        );
+
+        if (!account) {
+            return res.status(404).json({
+                error: 'Account not found!',
+            });
+        }
+
+        return res.status(200).json({
+            premium: account.premium,
+            message: premium
+                ? 'Premium membership activated!'
+                : 'Premium membership deactivated!',
+        });
+    } catch {
+        return res.status(500).json({
+            error: 'Unable to update membership!',
+        });
+    }
+};
+
 module.exports = {
     loginPage,
     login,
     logout,
     signup,
+    changePassword,
+    getMembership,
+    updateMembership,
 };

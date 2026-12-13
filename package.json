@@ -1,5 +1,5 @@
 {
-  "name": "domomaker",
+  "name": "title-to-rate",
   "version": "1.0.0",
   "description": "A Simple Login Example using Node.js, Mongo and Redis",
   "main": "./server/app.js",

@@ -40,6 +40,23 @@ const addBook = async (req, res) => {
 const getBooks = async (req, res) => {
     try {
         const query = { owner: req.session.account._id };
+        //filter books
+        const validStatuses = [
+            'Want to Read',
+            'Currently Reading',
+            'Finished',
+            'DNF',
+        ];
+
+        if (req.query.status && req.query.status !== 'All') {
+            if (!validStatuses.includes(req.query.status)) {
+                return res.status(400).json({
+                    error: 'Invalid reading status!',
+                });
+            }
+
+            query.status = req.query.status;
+        }
         const docs = await Book.find(query).select('title author genre status rating').lean().exec();
         return res.json({ books: docs });
     } catch {
@@ -105,6 +122,77 @@ const updateBook = async (req, res) => {
     }
 };
 
+// Calculates reading statistics for premium members.
+const getReadingStats = async (req, res) => {
+    try {
+        const account = await models.Account.findById(
+            req.session.account._id,
+        );
+
+        if (!account) {
+            return res.status(404).json({
+                error: 'Account not found!',
+            });
+        }
+
+        if (!account.premium) {
+            return res.status(403).json({
+                error: 'Premium membership is required!',
+            });
+        }
+
+        const books = await Book.find({
+            owner: req.session.account._id,
+        }).lean().exec();
+
+        const totalBooks = books.length;
+
+        const finished = books.filter(
+            (book) => book.status === 'Finished',
+        ).length;
+
+        const currentlyReading = books.filter(
+            (book) => book.status === 'Currently Reading',
+        ).length;
+
+        const wantToRead = books.filter(
+            (book) => book.status === 'Want to Read',
+        ).length;
+
+        const dnf = books.filter(
+            (book) => book.status === 'DNF',
+        ).length;
+
+        const ratedBooks = books.filter(
+            (book) => book.rating >= 1 && book.rating <= 5,
+        );
+
+        const averageRating = ratedBooks.length > 0
+            ? ratedBooks.reduce(
+                (sum, book) => sum + book.rating, 0,
+            ) / ratedBooks.length
+            : 0;
+
+        const completionRate = totalBooks > 0
+            ? Math.round((finished / totalBooks) * 100)
+            : 0;
+
+        return res.status(200).json({
+            totalBooks,
+            finished,
+            currentlyReading,
+            wantToRead,
+            dnf,
+            averageRating: Number(averageRating.toFixed(1)),
+            completionRate,
+        });
+    } catch {
+        return res.status(500).json({
+            error: 'Unable to retrieve reading statistics!',
+        });
+    }
+};
+
 
 module.exports = {
     libraryPage,
@@ -112,4 +200,5 @@ module.exports = {
     getBooks,
     deleteBook,
     updateBook,
+    getReadingStats,
 };
